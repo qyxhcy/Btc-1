@@ -28,7 +28,7 @@ h1{font-size:1rem;color:#888;margin-bottom:8px;}
 <div id="note" class="note"></div>
 <div id="time" class="time"></div>
 <div id="soundBtn" class="sound-btn">🔔 点击开启信号提示音</div>
-<p class="tip">出现买涨/买跌时会响 3 声。部分手机需先点击上方「开启提示音」并允许媒体声音。</p>
+<p class="tip">提示音：必须先点「开启提示音」并允许媒体声音，出现买涨/买跌时才会响 3 声。</p>
 <script>
 (function(){
   var BB_PERIOD = 26, BB_STD = 2, RSI_PERIOD = 14, RSI_OVER = 70, RSI_UNDER = 30;
@@ -189,7 +189,7 @@ h1{font-size:1rem;color:#888;margin-bottom:8px;}
     var macdRes = macd(close);
     var difArr = macdRes.dif, deaArr = macdRes.dea;
     var i = n - 1;
-    var curC = close[i], curU = upper[i], curL = lower[i], curR = rsiArr[i];
+    var curC = close[i], curH = high[i], curLo = low[i], curU = upper[i], curL = lower[i], curR = rsiArr[i];
     var curDif = difArr[i], curDea = deaArr[i];
     if (isNaN(curU) || isNaN(curR)) return { signal: null, price: curC, note: '计算中' };
     var upperBreak = curC >= curU, lowerBreak = curC <= curL;
@@ -224,7 +224,7 @@ h1{font-size:1rem;color:#888;margin-bottom:8px;}
     function showErr(e) {
       signalEl.textContent = e || '网络错误';
       signalEl.className = 'signal err';
-      noteEl.textContent = '5秒后重试';
+      noteEl.textContent = '2秒后重试';
       timeEl.textContent = '';
     }
     fetchKlines('1m', 80).then(function(arr) {
@@ -241,8 +241,8 @@ h1{font-size:1rem;color:#888;margin-bottom:8px;}
     });
   }
   run();
-  // 刷新间隔从 60 秒改为 5 秒，提高敏感度
-  setInterval(run, 5000);
+  // 刷新间隔从 5 秒改为 2 秒
+  setInterval(run, 2000);
 })();
 </script>
 </body>
